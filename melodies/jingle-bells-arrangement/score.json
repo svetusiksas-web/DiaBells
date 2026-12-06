@@ -1,0 +1,429 @@
+{
+    "duration":  36,
+    "events":  [
+                   {
+                       "dot":  false,
+                       "duration":  2,
+                       "type":  "whole",
+                       "measure":  1,
+                       "time":  0,
+                       "pitch":  null
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  2,
+                       "type":  "whole",
+                       "measure":  2,
+                       "time":  2,
+                       "pitch":  null
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  3,
+                       "time":  4,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  3,
+                       "time":  4.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  1,
+                       "type":  "half",
+                       "measure":  3,
+                       "time":  5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  4,
+                       "time":  6,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  4,
+                       "time":  6.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  1,
+                       "type":  "half",
+                       "measure":  4,
+                       "time":  7,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  5,
+                       "time":  8,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  5,
+                       "time":  8.5,
+                       "pitch":  "G4"
+                   },
+                   {
+                       "dot":  true,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "measure":  5,
+                       "time":  9,
+                       "pitch":  "C4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  5,
+                       "time":  9.75,
+                       "pitch":  "D4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  2,
+                       "type":  "whole",
+                       "measure":  6,
+                       "time":  10,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  7,
+                       "time":  12,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  7,
+                       "time":  12.5,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  true,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "measure":  7,
+                       "time":  13,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  7,
+                       "time":  13.75,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  8,
+                       "time":  14,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  8,
+                       "time":  14.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  8,
+                       "time":  15,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  8,
+                       "time":  15.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  8,
+                       "time":  15.75,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  9,
+                       "time":  16,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  9,
+                       "time":  16.5,
+                       "pitch":  "D4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  9,
+                       "time":  17,
+                       "pitch":  "D4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  9,
+                       "time":  17.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  1,
+                       "type":  "half",
+                       "measure":  10,
+                       "time":  18,
+                       "pitch":  "D4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  1,
+                       "type":  "half",
+                       "measure":  10,
+                       "time":  19,
+                       "pitch":  "G4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  11,
+                       "time":  20,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  11,
+                       "time":  20.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  1,
+                       "type":  "half",
+                       "measure":  11,
+                       "time":  21,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  12,
+                       "time":  22,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  12,
+                       "time":  22.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  1,
+                       "type":  "half",
+                       "measure":  12,
+                       "time":  23,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  13,
+                       "time":  24,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  13,
+                       "time":  24.5,
+                       "pitch":  "G4"
+                   },
+                   {
+                       "dot":  true,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "measure":  13,
+                       "time":  25,
+                       "pitch":  "C4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  13,
+                       "time":  25.75,
+                       "pitch":  "D4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  2,
+                       "type":  "whole",
+                       "measure":  14,
+                       "time":  26,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  15,
+                       "time":  28,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  15,
+                       "time":  28.5,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  true,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "measure":  15,
+                       "time":  29,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  15,
+                       "time":  29.75,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  16,
+                       "time":  30,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  16,
+                       "time":  30.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  16,
+                       "time":  31,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  16,
+                       "time":  31.5,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.25,
+                       "type":  "eighth",
+                       "measure":  16,
+                       "time":  31.75,
+                       "pitch":  "E4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  17,
+                       "time":  32,
+                       "pitch":  "G4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  17,
+                       "time":  32.5,
+                       "pitch":  "G4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  17,
+                       "time":  33,
+                       "pitch":  "F4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  0.5,
+                       "type":  "quarter",
+                       "measure":  17,
+                       "time":  33.5,
+                       "pitch":  "D4"
+                   },
+                   {
+                       "dot":  false,
+                       "duration":  2,
+                       "type":  "whole",
+                       "measure":  18,
+                       "time":  34,
+                       "pitch":  "C4"
+                   }
+               ]
+}

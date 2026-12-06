@@ -1,0 +1,196 @@
+{
+  "id": "jingle-bells-test",
+  "title": "Jingle Bells — припев (8 тактов, учебный фрагмент)",
+  "tempoBpm": 120,
+  "timeSignature": "4/4",
+  "key": "C major",
+  "range": [
+    "C4",
+    "C5"
+  ],
+  "audioOffsetSeconds": 0,
+  "durationSeconds": 16.0,
+  "files": {
+    "notes": "notes.musicxml",
+    "full": "full.mp3",
+    "minus": "minus.mp3"
+  },
+  "notes": [
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 0.0,
+      "durationSeconds": 0.5,
+      "measure": 1
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 0.5,
+      "durationSeconds": 0.5,
+      "measure": 1
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 1.0,
+      "durationSeconds": 1.0,
+      "measure": 1
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 2.0,
+      "durationSeconds": 0.5,
+      "measure": 2
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 2.5,
+      "durationSeconds": 0.5,
+      "measure": 2
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 3.0,
+      "durationSeconds": 1.0,
+      "measure": 2
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 4.0,
+      "durationSeconds": 0.5,
+      "measure": 3
+    },
+    {
+      "pitch": "G4",
+      "midi": 67,
+      "startSeconds": 4.5,
+      "durationSeconds": 0.5,
+      "measure": 3
+    },
+    {
+      "pitch": "C4",
+      "midi": 60,
+      "startSeconds": 5.0,
+      "durationSeconds": 0.5,
+      "measure": 3
+    },
+    {
+      "pitch": "D4",
+      "midi": 62,
+      "startSeconds": 5.5,
+      "durationSeconds": 0.5,
+      "measure": 3
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 6.0,
+      "durationSeconds": 2.0,
+      "measure": 4
+    },
+    {
+      "pitch": "F4",
+      "midi": 65,
+      "startSeconds": 8.0,
+      "durationSeconds": 0.5,
+      "measure": 5
+    },
+    {
+      "pitch": "F4",
+      "midi": 65,
+      "startSeconds": 8.5,
+      "durationSeconds": 0.5,
+      "measure": 5
+    },
+    {
+      "pitch": "F4",
+      "midi": 65,
+      "startSeconds": 9.0,
+      "durationSeconds": 0.5,
+      "measure": 5
+    },
+    {
+      "pitch": "F4",
+      "midi": 65,
+      "startSeconds": 9.5,
+      "durationSeconds": 0.5,
+      "measure": 5
+    },
+    {
+      "pitch": "F4",
+      "midi": 65,
+      "startSeconds": 10.0,
+      "durationSeconds": 0.5,
+      "measure": 6
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 10.5,
+      "durationSeconds": 0.5,
+      "measure": 6
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 11.0,
+      "durationSeconds": 0.5,
+      "measure": 6
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 11.5,
+      "durationSeconds": 0.5,
+      "measure": 6
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 12.0,
+      "durationSeconds": 0.5,
+      "measure": 7
+    },
+    {
+      "pitch": "D4",
+      "midi": 62,
+      "startSeconds": 12.5,
+      "durationSeconds": 0.5,
+      "measure": 7
+    },
+    {
+      "pitch": "D4",
+      "midi": 62,
+      "startSeconds": 13.0,
+      "durationSeconds": 0.5,
+      "measure": 7
+    },
+    {
+      "pitch": "E4",
+      "midi": 64,
+      "startSeconds": 13.5,
+      "durationSeconds": 0.5,
+      "measure": 7
+    },
+    {
+      "pitch": "D4",
+      "midi": 62,
+      "startSeconds": 14.0,
+      "durationSeconds": 1.0,
+      "measure": 8
+    },
+    {
+      "pitch": "G4",
+      "midi": 67,
+      "startSeconds": 15.0,
+      "durationSeconds": 1.0,
+      "measure": 8
+    }
+  ],
+  "note": "Собственная упрощённая учебная аранжировка. Оба аудиофайла синтезированы из одной временной шкалы; для синхронизации используйте карту startSeconds."
+}

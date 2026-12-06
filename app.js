@@ -1,0 +1,190 @@
+const NOTES = [
+  {name:'До',pitch:'C4',freq:261.63,color:'#e95745',dark:'#9f2e27',light:'#ff9b88'},
+  {name:'Ре',pitch:'D4',freq:293.66,color:'#ef8d35',dark:'#a8521c',light:'#ffc078'},
+  {name:'Ми',pitch:'E4',freq:329.63,color:'#e8be35',dark:'#9f7910',light:'#ffe982'},
+  {name:'Фа',pitch:'F4',freq:349.23,color:'#60ad63',dark:'#34733a',light:'#9de29f'},
+  {name:'Соль',pitch:'G4',freq:392,color:'#48a9bf',dark:'#287587',light:'#93ddec'},
+  {name:'Ля',pitch:'A4',freq:440,color:'#477dcc',dark:'#2c5293',light:'#8eb4ef'},
+  {name:'Си',pitch:'B4',freq:493.88,color:'#8a63bd',dark:'#583985',light:'#c5a5ea'},
+  {name:'До',pitch:'C5',freq:523.25,color:'#e95745',dark:'#9f2e27',light:'#ff9b88'}
+];
+
+
+const DATA_PATH = 'melodies/jingle-bells-arrangement/';
+let EVENTS = [], SCORE_DURATION = 36, TOTAL = 36;
+const track = new Audio(DATA_PATH + 'full.mp3');
+track.preload = 'metadata';
+let audioCtx, master, playing = false, pausedAt = 0, raf = 0, mode = 'listen', ready = false;
+let scoreWidth = 0;
+const SCALE = 100, START = 160;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    master = audioCtx.createGain(); master.gain.value = .55; master.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function bellTone(note) {
+  ensureAudio(); const t = audioCtx.currentTime, gain = audioCtx.createGain();
+  gain.connect(master);
+  gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(.32, t + .012);
+  gain.gain.exponentialRampToValueAtTime(.0001, t + 2.5);
+  [1, 2.01, 3.98].forEach((ratio, i) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = i === 0 ? 'sine' : 'triangle'; o.frequency.value = note.freq * ratio;
+    g.gain.value = [1, .22, .07][i]; o.connect(g).connect(gain); o.start(t); o.stop(t + 2.6);
+  });
+}
+function clickBell(index) {
+  const note = NOTES[index]; if (!note) return;
+  bellTone(note);
+  document.querySelectorAll('.bell[data-note="' + note.pitch + '"]').forEach(el => {
+    el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed');
+    setTimeout(() => el.classList.remove('pressed'), 430);
+  });
+}
+function createBells() {
+  document.querySelectorAll('[data-bells]').forEach(row => {
+    row.innerHTML = NOTES.map((n, i) => '<div class="bell-wrap" style="--color:' + n.color + ';--dark:' + n.dark + ';--light:' + n.light + '"><button class="bell" data-note="' + n.pitch + '" data-index="' + i + '" aria-label="' + n.name + ', ' + n.pitch + '"><span class="shine"></span></button><strong>' + n.name + (i === 0 ? '¹' : i === 7 ? '²' : '') + '</strong><small>' + n.pitch + '</small></div>').join('');
+  });
+}
+document.addEventListener('pointerdown', e => {
+  const bell = e.target.closest('.bell'); if (bell) clickBell(+bell.dataset.index);
+});
+document.addEventListener('keydown', e => {
+  if (/^[1-8]$/.test(e.key) && !e.repeat) clickBell(+e.key - 1);
+});
+document.querySelectorAll('[data-screen]').forEach(b => b.addEventListener('click', () => show(b.dataset.screen)));
+function show(id) {
+  stop(); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
+  window.scrollTo(0, 0); if (id === 'melody') moveScore(pausedAt);
+}
+function drawScore() {
+  const svg = document.querySelector('#score'), NS = 'http://www.w3.org/2000/svg';
+  scoreWidth = START + SCORE_DURATION * SCALE + 400;
+  svg.setAttribute('viewBox', '0 0 ' + scoreWidth + ' 245');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.style.width = scoreWidth + 'px'; svg.innerHTML = '';
+  for (let l = 0; l < 5; l++) {
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', 0); line.setAttribute('x2', scoreWidth);
+    line.setAttribute('y1', 72 + l * 19); line.setAttribute('y2', 72 + l * 19);
+    line.setAttribute('stroke', '#92908b'); line.setAttribute('stroke-width', '1.4'); svg.appendChild(line);
+  }
+  const clef = document.createElementNS(NS, 'text');
+  clef.textContent = '𝄞'; clef.setAttribute('x', 30); clef.setAttribute('y', 151);
+  clef.setAttribute('font-size', '88'); clef.setAttribute('font-family', 'serif'); svg.appendChild(clef);
+  const meter = document.createElementNS(NS, 'text');
+  meter.textContent = '4'; meter.setAttribute('x', 105); meter.setAttribute('y', 108);
+  meter.setAttribute('font-size', '34'); meter.setAttribute('font-weight', 'bold'); svg.appendChild(meter);
+  const meter2 = meter.cloneNode(true); meter2.setAttribute('y', 145); svg.appendChild(meter2);
+  for (let m = 1; m < 18; m++) {
+    const bar = document.createElementNS(NS, 'line');
+    bar.setAttribute('x1', START + m * 2 * SCALE - 20); bar.setAttribute('x2', START + m * 2 * SCALE - 20);
+    bar.setAttribute('y1', 72); bar.setAttribute('y2', 148); bar.setAttribute('stroke', '#92908b'); svg.appendChild(bar);
+  }
+  EVENTS.forEach((ev, i) => {
+    const x = START + ev.time * SCALE, group = document.createElementNS(NS, 'g');
+    group.dataset.event = i; group.setAttribute('transform', 'translate(' + x + ',0)');
+    if (!ev.pitch) {
+      group.innerHTML = '<rect x="-9" y="108" width="18" height="7" fill="#40464c"/>';
+    } else {
+      const n = NOTES.find(v => v.pitch === ev.pitch);
+      if (!n) return;
+      const y = 167 - NOTES.findIndex(v => v.pitch === ev.pitch) * 9.5;
+      const ledger = ev.pitch === 'C4' ? '<line x1="-17" y1="' + y + '" x2="17" y2="' + y + '" stroke="#30363b" stroke-width="1.8"/>' : '';
+      const hollow = ev.type === 'whole' || ev.type === 'half';
+      const stem = ev.type === 'whole' ? '' : '<line x1="10" y1="' + (y - 1) + '" x2="10" y2="' + (y - 53) + '" stroke="' + n.color + '" stroke-width="3"/>';
+      const flag = ev.type === 'eighth' ? '<path d="M10 ' + (y - 53) + ' q20 10 10 27 q1 -13 -10 -15" fill="' + n.color + '"/>' : '';
+      const dot = ev.dot ? '<circle cx="20" cy="' + (y - 3) + '" r="3" fill="' + n.color + '"/>' : '';
+      group.innerHTML = ledger + '<ellipse cx="0" cy="' + y + '" rx="11" ry="7" transform="rotate(-18 0 ' + y + ')" fill="' + (hollow ? 'white' : n.color) + '" stroke="' + n.color + '" stroke-width="3"/>' + stem + flag + dot + '<text x="-15" y="220" font-size="15" font-weight="700" fill="' + n.color + '">' + n.name + '</text>';
+    }
+    svg.appendChild(group);
+  });
+}
+function highlight(index) {
+  document.querySelectorAll('#score g[data-event]').forEach(g => {
+    const i = +g.dataset.event;
+    g.classList.toggle('current-note', i === index);
+    g.style.opacity = i < index ? '.55' : '1';
+  });
+  const pitch = index >= 0 && playing ? EVENTS[index].pitch : null;
+  document.querySelectorAll('#melody .bell').forEach(b => b.classList.toggle('cue', !!pitch && b.dataset.note === pitch));
+}
+function moveScore(time) {
+  const shell = document.querySelector('.score-shell');
+  const line = shell.querySelector('.now-line');
+  const offset = line.offsetLeft - START - Math.min(time, SCORE_DURATION) * SCALE;
+  document.querySelector('#score').style.transform = 'translateX(' + offset + 'px)';
+}
+function formatTime(seconds) {
+  const s = Math.max(0, Math.floor(seconds || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function updateTime(t) {
+  document.querySelector('#currentTime').textContent = formatTime(t);
+  document.querySelector('#totalTime').textContent = formatTime(TOTAL);
+  document.querySelector('#progress').style.width = Math.min(100, t / TOTAL * 100) + '%';
+}
+function tick() {
+  const t = playing ? track.currentTime : pausedAt;
+  moveScore(t); updateTime(t);
+  let index = EVENTS.findIndex(e => t >= e.time && t < e.time + e.duration);
+  highlight(index);
+  if (playing) raf = requestAnimationFrame(tick);
+}
+function updateButton() {
+  const b = document.querySelector('#togglePlayback');
+  b.querySelector('span').textContent = playing ? 'Ⅱ' : '▶';
+  b.querySelector('b').textContent = playing ? 'Пауза' : 'Воспроизвести';
+}
+async function play() {
+  if (!ready) return;
+  try {
+    if (pausedAt >= TOTAL - .05) pausedAt = 0;
+    track.currentTime = pausedAt; await track.play(); playing = true;
+    document.querySelector('#playback-status').textContent = '';
+    updateButton(); tick();
+  } catch (error) {
+    playing = false; updateButton();
+    document.querySelector('#playback-status').textContent = 'Не удалось воспроизвести запись. Проверьте, что приложение открыто через сервер.';
+  }
+}
+function pause() {
+  if (!playing) return;
+  pausedAt = track.currentTime; track.pause(); playing = false;
+  cancelAnimationFrame(raf); highlight(-1); updateButton(); moveScore(pausedAt); updateTime(pausedAt);
+}
+function stop() {
+  track.pause(); playing = false; pausedAt = 0; try { track.currentTime = 0; } catch {}
+  cancelAnimationFrame(raf); highlight(-1); moveScore(0); updateTime(0); updateButton();
+}
+document.querySelector('#togglePlayback').addEventListener('click', () => playing ? pause() : play());
+document.querySelector('#restart').addEventListener('click', () => { const was = playing; stop(); if (was) play(); });
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  if (mode === b.dataset.mode) return;
+  const was = playing, position = playing ? track.currentTime : pausedAt;
+  track.pause(); playing = false; cancelAnimationFrame(raf); mode = b.dataset.mode; pausedAt = position;
+  track.src = DATA_PATH + (mode === 'listen' ? 'full.mp3' : 'minus.mp3'); track.load();
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+  highlight(-1); updateButton(); if (was) play();
+}));
+track.addEventListener('loadedmetadata', () => {
+  if (Number.isFinite(track.duration)) TOTAL = track.duration;
+  updateTime(playing ? track.currentTime : pausedAt);
+});
+track.addEventListener('ended', () => stop());
+track.addEventListener('error', () => {
+  playing = false; cancelAnimationFrame(raf); updateButton(); highlight(-1);
+  document.querySelector('#playback-status').textContent = 'Не удалось загрузить аудиозапись.';
+});
+window.addEventListener('resize', () => moveScore(playing ? track.currentTime : pausedAt));
+createBells(); updateTime(0);
+fetch(DATA_PATH + 'score.json').then(response => {
+  if (!response.ok) throw new Error('Score unavailable'); return response.json();
+}).then(score => {
+  EVENTS = score.events; SCORE_DURATION = score.duration; ready = true;
+  drawScore(); moveScore(0); document.querySelector('#togglePlayback').disabled = false;
+}).catch(() => {
+  document.querySelector('#playback-status').textContent = 'Не удалось загрузить ноты. Откройте приложение через локальный сервер.';
+});

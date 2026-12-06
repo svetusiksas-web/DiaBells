@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ef">
+  <title>Диатонические колокольчики</title>
+  <meta name="description" content="Виртуальные диатонические колокольчики для свободной игры и разучивания мелодий.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="screen home is-active" id="home" aria-labelledby="home-title">
+      <div class="home-sky">
+        <svg class="music-ribbon" viewBox="0 0 1600 390" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40 255 C260 18 480 318 775 180 S1280 355 1660 80" stroke="#f27ab0"/>
+          <path d="M-40 277 C260 40 480 340 775 202 S1280 377 1660 102" stroke="#f0b84a"/>
+          <path d="M-40 299 C260 62 480 362 775 224 S1280 399 1660 124" stroke="#7edb91"/>
+          <path d="M-40 321 C260 84 480 384 775 246 S1280 421 1660 146" stroke="#69bcec"/>
+          <g class="music-note note-a"><circle cx="220" cy="213" r="20"/><path d="M238 210v-105l55-14v24l-55 14"/></g>
+          <g class="music-note note-b"><circle cx="1315" cy="218" r="20"/><path d="M1333 215v-103l58-15v24l-58 15"/></g>
+        </svg>
+        <div class="brand-mark">
+          <svg class="brand-bell" viewBox="0 0 100 88" aria-hidden="true"><path d="M30 55c7-11 6-25 9-35 4-15 18-20 28-11 11 10 4 23 10 35 3 7 9 12 15 16-18 11-57 15-82 0 8-3 15-8 20-5Z"/><circle cx="53" cy="72" r="8"/><path d="M46 7c1-9 15-10 18 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+          <span class="eyebrow">Музыкальная игра</span>
+          <h1 id="home-title">DiaBells</h1>
+          <p>Играй любимые мелодии и разучивай новые песенки по нотам</p>
+        </div>
+        <div class="bells home-bells" data-bells></div>
+        <div class="home-actions">
+          <button class="mode-card play-card" data-screen="freeplay">
+            <span class="mode-icon mini-bell red"><i></i></span>
+            <span><strong>Свободная игра</strong><small>Играй всё, что захочется</small></span>
+          </button>
+          <button class="mode-card melody-card" data-screen="library">
+            <span class="mode-icon notes-icon" aria-hidden="true">♪</span>
+            <span><strong>Мелодии</strong><small>Играй вместе с музыкой</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen instrument-screen" id="freeplay" aria-labelledby="free-title">
+      <header class="topbar">
+        <button class="back" data-screen="home" aria-label="Вернуться на главную">‹</button>
+        <div><span class="eyebrow">Музыкальный инструмент</span><h2 id="free-title">Свободная игра</h2></div>
+        <div class="sound-badge" aria-label="Звук включён">♫</div>
+      </header>
+      <p class="hint">Нажимай на колокольчики и сочиняй свою музыку</p>
+      <div class="bells" data-bells></div>
+      <p class="keyboard-hint">На компьютере можно играть клавишами <kbd>1</kbd>—<kbd>8</kbd></p>
+    </section>
+
+    <section class="screen library" id="library" aria-labelledby="library-title">
+      <header class="topbar">
+        <button class="back" data-screen="home" aria-label="Вернуться на главную">‹</button>
+        <div><span class="eyebrow">Музыкальная библиотека</span><h2 id="library-title">Мелодии</h2></div>
+      </header>
+      <button class="song-card" data-screen="melody">
+        <span class="song-art"><span>♪</span><i></i><b></b></span>
+        <span class="song-copy"><small>Партия колокольчиков</small><strong>Jingle Bells</strong><span>С сопровождением</span></span>
+        <span class="round-play">▶</span>
+      </button>
+    </section>
+
+    <section class="screen melody" id="melody" aria-labelledby="melody-title">
+      <header class="topbar melody-head">
+        <button class="back" data-screen="library" aria-label="К списку мелодий">‹</button>
+        <div><span class="eyebrow">Партия колокольчиков</span><h2 id="melody-title">Jingle Bells</h2></div>
+        <div class="mode-switch" role="group" aria-label="Режим исполнения">
+          <button class="active" data-mode="listen">Послушать</button>
+          <button data-mode="play">Играть самому</button>
+        </div>
+      </header>
+      <div class="score-shell">
+        <div class="now-line" aria-hidden="true"><span></span></div>
+        <div class="score-viewport"><svg id="score" role="img" aria-label="Нотная строка мелодии Jingle Bells"></svg></div>
+      </div>
+      <div class="transport">
+        <button class="transport-main" id="togglePlayback" disabled><span>▶</span><b>Воспроизвести</b></button>
+        <button class="transport-side" id="restart"><span>↺</span><b>Сначала</b></button>
+        <div class="time"><span id="currentTime">0:00</span><i><b id="progress"></b></i><span id="totalTime">0:25</span></div>
+      </div>
+      <p id="playback-status" role="status" class="playback-status"></p><div class="bells compact" data-bells></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
