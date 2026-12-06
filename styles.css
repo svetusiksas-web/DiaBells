@@ -115,3 +115,53 @@
 .transport button:disabled{opacity:.5;cursor:wait}
 .playback-status{margin:0 auto;color:#a33;text-align:center}
 .playback-status:empty{display:none}
+/* Значок и сетка колокольчиков в разных ориентациях экрана. */
+.mini-bell:before{content:"";position:absolute;z-index:3;left:16%;bottom:12%;width:68%;height:53%;margin:0;transform:none;clip-path:none;border-radius:45% 45% 20% 20% / 34% 34% 13% 13%;background:radial-gradient(ellipse at 49% 5%,rgba(255,255,255,.5),transparent 28%),linear-gradient(90deg,#9f2e27,#e95745 20%,#ff9b88 46%,#e95745 70%,#9f2e27);box-shadow:inset 0 -5px 5px rgba(64,25,8,.24),inset 0 3px 4px rgba(255,255,255,.46),0 3px 3px rgba(55,36,22,.15)}
+.mini-bell i{position:absolute;z-index:1;left:43%;top:20%;width:14%;height:23%;border-radius:5px;background:linear-gradient(90deg,#cfc4b4,#fff 52%,#c2b6a7);transform:none}
+.mini-bell i:before{content:"";position:absolute;left:-85%;top:-35%;width:270%;height:65%;border-radius:50%;background:radial-gradient(ellipse at 39% 25%,#fff 0 15%,#fbfaf7 30%,#e4ded5 72%,#bcb2a6 100%);box-shadow:0 2px 3px rgba(70,48,27,.14)}
+@media (orientation:portrait){.bells,.bells.compact{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (orientation:landscape){.bells,.bells.compact{grid-template-columns:repeat(8,minmax(0,1fr))}}@media (orientation:landscape) and (max-height:650px){
+  .melody{padding:7px 12px;gap:6px}
+  .melody-head{flex-wrap:nowrap;gap:10px}
+  .melody-head .back{width:36px;height:36px;font-size:1.7rem;flex:none}
+  .melody-head .eyebrow{display:none}
+  .melody-head h2{font-size:clamp(1.3rem,5vh,1.8rem);white-space:nowrap}
+  .melody-head .mode-switch{width:auto;order:initial;margin:0 0 0 auto;padding:3px;flex:none}
+  .melody-head .mode-switch button{padding:7px 10px;font-size:.82rem;white-space:nowrap}
+  .melody .score-shell{height:clamp(110px,36vh,140px);margin:0 auto;border-radius:16px}
+  .melody .now-line{top:8px;bottom:8px}
+  .melody .transport{flex-wrap:nowrap;gap:6px}
+  .melody .transport button{min-height:34px;border-radius:10px;font-size:.82rem;white-space:nowrap}
+  .melody .transport-main,.melody .transport-side{flex:0 0 auto;padding:0 12px}
+  .melody .time{flex-basis:auto;order:initial;font-size:.75rem;min-width:80px}
+  .melody .compact{margin:0 auto;gap:5px}
+  .melody .compact .bell{height:clamp(58px,19vh,82px)}
+  .melody .compact .bell-wrap strong{font-size:.76rem;margin-top:2px}
+}@media (orientation:portrait) and (max-height:700px){
+  .home-sky{padding:12px 12px 10px}
+  .brand-mark .eyebrow{font-size:.65rem;margin-bottom:3px}
+  .brand-mark h1{font-size:3rem}
+  .brand-mark p{font-size:.8rem;margin-top:7px;line-height:1.3}
+  .home-bells{margin:8px auto;gap:4px 6px}
+  .home-bells .bell{height:clamp(72px,16vh,98px)}
+  .home-bells .bell-wrap strong{font-size:.75rem;padding:2px 6px;margin-top:3px}
+  .home .home-actions{gap:6px}
+  .home .mode-card{min-height:60px;padding:7px 10px}
+  .home .mode-icon{width:44px;height:44px;flex:none}
+  .home .mode-card strong{font-size:.95rem;margin-bottom:2px}
+  .home .mode-card small{font-size:.76rem}
+  .melody{padding:9px 10px;gap:6px}
+  .melody-head{gap:8px}
+  .melody-head .back{width:36px;height:36px;font-size:1.7rem}
+  .melody-head .eyebrow{font-size:.65rem;margin-bottom:3px}
+  .melody-head h2{font-size:1.7rem}
+  .melody-head .mode-switch{margin:0;padding:3px}
+  .melody-head .mode-switch button{padding:7px 10px;font-size:.85rem}
+  .melody .score-shell{height:125px;margin:0 auto}
+  .melody .now-line{top:8px;bottom:8px}
+  .melody .transport{gap:5px}
+  .melody .transport button{min-height:40px;font-size:.85rem}
+  .melody .compact{margin:0 auto;gap:3px 6px}
+  .melody .compact .bell{height:clamp(72px,16vh,90px)}
+  .melody .compact .bell-wrap strong{font-size:.78rem;margin-top:3px}
+}
