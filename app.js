@@ -62,7 +62,14 @@ function show(id) {
 }
 function drawScore() {
   const svg = document.querySelector('#score'), NS = 'http://www.w3.org/2000/svg';
-  scoreWidth = START + SCORE_DURATION * SCALE + 400;
+  EVENTS.forEach((event, i) => {
+    if (i === 0) { event.x = START; return; }
+    const previous = EVENTS[i - 1];
+    const spacing = Math.max(75, (event.time - previous.time) * SCALE);
+    event.x = previous.x + spacing + (event.measure !== previous.measure ? 32 : 0);
+  });
+  const last = EVENTS[EVENTS.length - 1];
+  scoreWidth = last.x + Math.max(75, (SCORE_DURATION - last.time) * SCALE) + 400;
   svg.setAttribute('viewBox', '0 0 ' + scoreWidth + ' 245');
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.style.width = scoreWidth + 'px'; svg.innerHTML = '';
@@ -79,13 +86,16 @@ function drawScore() {
   meter.textContent = '4'; meter.setAttribute('x', 105); meter.setAttribute('y', 108);
   meter.setAttribute('font-size', '34'); meter.setAttribute('font-weight', 'bold'); svg.appendChild(meter);
   const meter2 = meter.cloneNode(true); meter2.setAttribute('y', 145); svg.appendChild(meter2);
-  for (let m = 1; m < 18; m++) {
+  EVENTS.forEach((event, i) => {
+    if (i === 0 || event.measure === EVENTS[i - 1].measure) return;
     const bar = document.createElementNS(NS, 'line');
-    bar.setAttribute('x1', START + m * 2 * SCALE - 20); bar.setAttribute('x2', START + m * 2 * SCALE - 20);
-    bar.setAttribute('y1', 72); bar.setAttribute('y2', 148); bar.setAttribute('stroke', '#92908b'); svg.appendChild(bar);
-  }
+    const x = event.x - 35;
+    bar.setAttribute('x1', x); bar.setAttribute('x2', x);
+    bar.setAttribute('y1', 72); bar.setAttribute('y2', 148);
+    bar.setAttribute('stroke', '#92908b'); bar.classList.add('measure-bar'); svg.appendChild(bar);
+  });
   EVENTS.forEach((ev, i) => {
-    const x = START + ev.time * SCALE, group = document.createElementNS(NS, 'g');
+    const x = ev.x, group = document.createElementNS(NS, 'g');
     group.dataset.event = i; group.setAttribute('transform', 'translate(' + x + ',0)');
     if (!ev.pitch) {
       group.innerHTML = '<rect x="-9" y="108" width="18" height="7" fill="#40464c"/>';
@@ -115,7 +125,18 @@ function highlight(index) {
 function moveScore(time) {
   const shell = document.querySelector('.score-shell');
   const line = shell.querySelector('.now-line');
-  const offset = line.offsetLeft - START - Math.min(time, SCORE_DURATION) * SCALE;
+  let position = START;
+  if (EVENTS.length) {
+    const t = Math.max(0, Math.min(time, SCORE_DURATION));
+    const nextIndex = EVENTS.findIndex(event => event.time > t);
+    const previous = nextIndex < 0 ? EVENTS[EVENTS.length - 1] : EVENTS[Math.max(0, nextIndex - 1)];
+    const next = nextIndex < 0
+      ? { time: SCORE_DURATION, x: scoreWidth - 400 }
+      : EVENTS[nextIndex];
+    const span = next.time - previous.time;
+    position = span > 0 ? previous.x + (next.x - previous.x) * (t - previous.time) / span : previous.x;
+  }
+  const offset = line.offsetLeft - position;
   document.querySelector('#score').style.transform = 'translateX(' + offset + 'px)';
 }
 function formatTime(seconds) {
