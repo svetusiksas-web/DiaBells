@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fbf7ef">
   <title>Диатонические колокольчики</title>
   <meta name="description" content="Виртуальные диатонические колокольчики для свободной игры и разучивания мелодий.">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <main class="app">
@@ -56,11 +56,18 @@
         <button class="back" data-screen="home" aria-label="Вернуться на главную">‹</button>
         <div><span class="eyebrow">Музыкальная библиотека</span><h2 id="library-title">Мелодии</h2></div>
       </header>
-      <button class="song-card" data-screen="melody">
+      <div class="song-list">
+      <button class="song-card" data-screen="melody" data-melody="jingle-bells">
         <span class="song-art"><span>♪</span><i></i><b></b></span>
         <span class="song-copy"><small>Партия колокольчиков</small><strong>Jingle Bells</strong><span>С сопровождением</span></span>
         <span class="round-play">▶</span>
       </button>
+      <button class="song-card" data-screen="melody" data-melody="home-alone">
+        <span class="song-art"><span>♪</span><i></i><b></b></span>
+        <span class="song-copy"><small>Партия колокольчиков</small><strong>Один дома</strong><span>С сопровождением</span></span>
+        <span class="round-play">▶</span>
+      </button>
+      </div>
     </section>
 
     <section class="screen melody" id="melody" aria-labelledby="melody-title">
@@ -84,6 +91,6 @@
       <p id="playback-status" role="status" class="playback-status"></p><div class="bells compact" data-bells></div>
     </section>
   </main>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

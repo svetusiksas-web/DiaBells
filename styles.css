@@ -165,3 +165,6 @@
   .melody .compact .bell{height:clamp(72px,16vh,90px)}
   .melody .compact .bell-wrap strong{font-size:.78rem;margin-top:3px}
 }
+/* Общие подписи и список мелодий. */
+.bell-wrap::after{display:none}
+.song-list{width:min(760px,100%);margin:30px auto auto;display:grid;gap:18px}.song-list .song-card{width:100%;margin:0}

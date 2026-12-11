@@ -10,7 +10,11 @@ const NOTES = [
 ];
 
 
-const DATA_PATH = 'melodies/jingle-bells-arrangement/';
+const SONGS = {
+  'jingle-bells': {title:'Jingle Bells', path:'melodies/jingle-bells-arrangement/'},
+  'home-alone': {title:'Один дома', path:'melodies/home-alone/'}
+};
+let DATA_PATH = SONGS['jingle-bells'].path, loadVersion = 0;
 let EVENTS = [], SCORE_DURATION = 36, TOTAL = 36;
 const track = new Audio(DATA_PATH + 'full.mp3');
 track.preload = 'metadata';
@@ -21,7 +25,7 @@ const SCALE = 100, START = 160;
 function ensureAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    master = audioCtx.createGain(); master.gain.value = .55; master.connect(audioCtx.destination);
+    master = audioCtx.createGain(); master.gain.value = .9; master.connect(audioCtx.destination);
   }
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
@@ -55,7 +59,10 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('keydown', e => {
   if (/^[1-8]$/.test(e.key) && !e.repeat) clickBell(+e.key - 1);
 });
-document.querySelectorAll('[data-screen]').forEach(b => b.addEventListener('click', () => show(b.dataset.screen)));
+document.querySelectorAll('[data-screen]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.melody) loadMelody(b.dataset.melody);
+  show(b.dataset.screen);
+}));
 function show(id) {
   stop(); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
   window.scrollTo(0, 0); if (id === 'melody') moveScore(pausedAt);
@@ -108,7 +115,7 @@ function drawScore() {
       const stem = ev.type === 'whole' ? '' : '<line x1="10" y1="' + (y - 1) + '" x2="10" y2="' + (y - 53) + '" stroke="' + n.color + '" stroke-width="3"/>';
       const flag = ev.type === 'eighth' ? '<path d="M10 ' + (y - 53) + ' q20 10 10 27 q1 -13 -10 -15" fill="' + n.color + '"/>' : '';
       const dot = ev.dot ? '<circle cx="20" cy="' + (y - 3) + '" r="3" fill="' + n.color + '"/>' : '';
-      group.innerHTML = ledger + '<ellipse cx="0" cy="' + y + '" rx="11" ry="7" transform="rotate(-18 0 ' + y + ')" fill="' + (hollow ? 'white' : n.color) + '" stroke="' + n.color + '" stroke-width="3"/>' + stem + flag + dot + '<text x="-15" y="220" font-size="15" font-weight="700" fill="' + n.color + '">' + n.name + '</text>';
+      group.innerHTML = ledger + '<ellipse cx="0" cy="' + y + '" rx="11" ry="7" transform="rotate(-18 0 ' + y + ')" fill="' + (hollow ? 'none' : n.color) + '" stroke="' + n.color + '" stroke-width="3"/>' + stem + flag + dot + '<text x="-15" y="220" font-size="15" font-weight="700" fill="' + n.color + '">' + n.name + '</text>';
     }
     svg.appendChild(group);
   });
@@ -145,7 +152,7 @@ function formatTime(seconds) {
 function updateTime(t) {
   document.querySelector('#currentTime').textContent = formatTime(t);
   document.querySelector('#totalTime').textContent = formatTime(TOTAL);
-  document.querySelector('#progress').style.width = Math.min(100, t / TOTAL * 100) + '%';
+  document.querySelector('#progress').style.width = (TOTAL ? Math.min(100, t / TOTAL * 100) : 0) + '%';
 }
 function tick() {
   const t = playing ? track.currentTime : pausedAt;
@@ -201,11 +208,31 @@ track.addEventListener('error', () => {
 });
 window.addEventListener('resize', () => moveScore(playing ? track.currentTime : pausedAt));
 createBells(); updateTime(0);
-fetch(DATA_PATH + 'score.json').then(response => {
-  if (!response.ok) throw new Error('Score unavailable'); return response.json();
-}).then(score => {
-  EVENTS = score.events; SCORE_DURATION = score.duration; ready = true;
-  drawScore(); moveScore(0); document.querySelector('#togglePlayback').disabled = false;
-}).catch(() => {
-  document.querySelector('#playback-status').textContent = 'Не удалось загрузить ноты. Откройте приложение через локальный сервер.';
-});
+async function loadMelody(id) {
+  const song = SONGS[id];
+  if (!song) return;
+  const version = ++loadVersion;
+  stop(); ready = false; EVENTS = []; SCORE_DURATION = 0; TOTAL = 0;
+  DATA_PATH = song.path;
+  document.querySelector('#melody-title').textContent = song.title;
+  document.querySelector('#score').setAttribute('aria-label', 'Нотная строка мелодии ' + song.title);
+  document.querySelector('#score').innerHTML = '';
+  document.querySelector('#togglePlayback').disabled = true;
+  document.querySelector('#playback-status').textContent = '';
+  track.src = DATA_PATH + (mode === 'listen' ? 'full.mp3' : 'minus.mp3');
+  track.load(); updateTime(0);
+  try {
+    const response = await fetch(song.path + 'score.json');
+    if (!response.ok) throw new Error('Score unavailable');
+    const score = await response.json();
+    if (version !== loadVersion) return;
+    EVENTS = score.events; SCORE_DURATION = score.duration; TOTAL = score.duration; ready = true;
+    if (Number.isFinite(track.duration)) TOTAL = track.duration;
+    drawScore(); moveScore(0); updateTime(0);
+    document.querySelector('#togglePlayback').disabled = false;
+  } catch (error) {
+    if (version !== loadVersion) return;
+    document.querySelector('#playback-status').textContent = 'Не удалось загрузить ноты. Откройте приложение через локальный сервер.';
+  }
+}
+loadMelody('jingle-bells');

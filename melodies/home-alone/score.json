@@ -1,0 +1,213 @@
+{
+    "duration":  27,
+    "events":  [
+                   {
+                       "pitch":  "G4",
+                       "measure":  1,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  0,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "E4",
+                       "measure":  1,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  0.75,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  1,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  1.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "E4",
+                       "measure":  1,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  2.25,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "C5",
+                       "measure":  2,
+                       "duration":  1.5,
+                       "type":  "half",
+                       "time":  3,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  2,
+                       "duration":  1.5,
+                       "type":  "half",
+                       "time":  4.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "C4",
+                       "measure":  3,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  6,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "A4",
+                       "measure":  3,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  6.75,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  3,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  7.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "C4",
+                       "measure":  3,
+                       "duration":  0.375,
+                       "type":  "eighth",
+                       "time":  8.25,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "F4",
+                       "measure":  3,
+                       "duration":  0.375,
+                       "type":  "eighth",
+                       "time":  8.625,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "E4",
+                       "measure":  4,
+                       "duration":  1.5,
+                       "type":  "half",
+                       "time":  9,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "D4",
+                       "measure":  4,
+                       "duration":  1.5,
+                       "type":  "half",
+                       "time":  10.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  5,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  12,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "E4",
+                       "measure":  5,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  12.75,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  5,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  13.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "E4",
+                       "measure":  5,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  14.25,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "C5",
+                       "measure":  6,
+                       "duration":  1.5,
+                       "type":  "half",
+                       "time":  15,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  6,
+                       "duration":  1.5,
+                       "type":  "half",
+                       "time":  16.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  null,
+                       "measure":  7,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  18,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "A4",
+                       "measure":  7,
+                       "duration":  0.375,
+                       "type":  "eighth",
+                       "time":  18.75,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "B4",
+                       "measure":  7,
+                       "duration":  0.375,
+                       "type":  "eighth",
+                       "time":  19.125,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "G4",
+                       "measure":  7,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  19.5,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "C4",
+                       "measure":  7,
+                       "duration":  0.75,
+                       "type":  "quarter",
+                       "time":  20.25,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "D4",
+                       "measure":  8,
+                       "duration":  3,
+                       "type":  "whole",
+                       "time":  21,
+                       "dot":  false
+                   },
+                   {
+                       "pitch":  "C4",
+                       "measure":  9,
+                       "duration":  3,
+                       "type":  "whole",
+                       "time":  24,
+                       "dot":  false
+                   }
+               ]
+}
