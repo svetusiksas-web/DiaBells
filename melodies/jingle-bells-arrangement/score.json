@@ -167,7 +167,8 @@
                        "type":  "eighth",
                        "measure":  8,
                        "time":  15.5,
-                       "pitch":  "E4"
+                       "pitch":  "E4",
+                       "beam":  "begin"
                    },
                    {
                        "dot":  false,
@@ -175,7 +176,8 @@
                        "type":  "eighth",
                        "measure":  8,
                        "time":  15.75,
-                       "pitch":  "E4"
+                       "pitch":  "E4",
+                       "beam":  "end"
                    },
                    {
                        "dot":  false,
@@ -375,7 +377,8 @@
                        "type":  "eighth",
                        "measure":  16,
                        "time":  31.5,
-                       "pitch":  "E4"
+                       "pitch":  "E4",
+                       "beam":  "begin"
                    },
                    {
                        "dot":  false,
@@ -383,7 +386,8 @@
                        "type":  "eighth",
                        "measure":  16,
                        "time":  31.75,
-                       "pitch":  "E4"
+                       "pitch":  "E4",
+                       "beam":  "end"
                    },
                    {
                        "dot":  false,

@@ -79,7 +79,8 @@
                        "duration":  0.375,
                        "type":  "eighth",
                        "time":  8.25,
-                       "dot":  false
+                       "dot":  false,
+                       "beam":  "begin"
                    },
                    {
                        "pitch":  "F4",
@@ -87,7 +88,8 @@
                        "duration":  0.375,
                        "type":  "eighth",
                        "time":  8.625,
-                       "dot":  false
+                       "dot":  false,
+                       "beam":  "end"
                    },
                    {
                        "pitch":  "E4",
@@ -167,7 +169,8 @@
                        "duration":  0.375,
                        "type":  "eighth",
                        "time":  18.75,
-                       "dot":  false
+                       "dot":  false,
+                       "beam":  "begin"
                    },
                    {
                        "pitch":  "B4",
@@ -175,7 +178,8 @@
                        "duration":  0.375,
                        "type":  "eighth",
                        "time":  19.125,
-                       "dot":  false
+                       "dot":  false,
+                       "beam":  "end"
                    },
                    {
                        "pitch":  "G4",

@@ -101,6 +101,43 @@ function drawScore() {
     bar.setAttribute('y1', 72); bar.setAttribute('y2', 148);
     bar.setAttribute('stroke', '#92908b'); bar.classList.add('measure-bar'); svg.appendChild(bar);
   });
+  // Use the original score's beam groups; isolated eighth notes keep their flags.
+  const pitchY = pitch => 167 - NOTES.findIndex(note => note.pitch === pitch) * 9.5;
+  const beamed = new Map();
+  EVENTS.forEach((event, index) => {
+    if (event.beam !== 'begin') return;
+    const members = [index];
+    let next = index + 1;
+    while (next < EVENTS.length && ['continue', 'end'].includes(EVENTS[next].beam)) {
+      members.push(next);
+      if (EVENTS[next++].beam === 'end') break;
+    }
+    if (members.length < 2 || EVENTS[members[members.length - 1]].beam !== 'end') return;
+    const first = EVENTS[members[0]], last = EVENTS[members[members.length - 1]];
+    const direction = members.reduce((sum, i) => sum + pitchY(EVENTS[i].pitch), 0) / members.length < 110 ? 'down' : 'up';
+    const stemX = direction === 'up' ? 10 : -10;
+    const firstY = pitchY(first.pitch), lastY = pitchY(last.pitch);
+    const slope = Math.max(-12, Math.min(12, lastY - firstY));
+    const beamY = direction === 'up' ? Math.min(firstY, lastY) - 53 : Math.max(firstY, lastY) + 53;
+    const startY = beamY - Math.min(0, slope), endY = startY + slope;
+    const startX = first.x + stemX, endX = last.x + stemX;
+    const gradient = document.createElementNS(NS, 'linearGradient');
+    const gradientId = 'beam-gradient-' + index;
+    gradient.id = gradientId;
+    members.forEach((i, position) => {
+      const stop = document.createElementNS(NS, 'stop');
+      stop.setAttribute('offset', (EVENTS[i].x - first.x) / (last.x - first.x) * 100 + '%');
+      stop.setAttribute('stop-color', NOTES.find(note => note.pitch === EVENTS[i].pitch).color);
+      gradient.appendChild(stop);
+      beamed.set(i, {direction, stemX, endY: startY + (endY - startY) * (EVENTS[i].x - first.x) / (last.x - first.x)});
+    });
+    svg.appendChild(gradient);
+    const beam = document.createElementNS(NS, 'line');
+    beam.setAttribute('x1', startX); beam.setAttribute('x2', endX);
+    beam.setAttribute('y1', startY); beam.setAttribute('y2', endY);
+    beam.setAttribute('stroke', 'url(#' + gradientId + ')'); beam.setAttribute('stroke-width', '6');
+    beam.classList.add('note-beam'); svg.appendChild(beam);
+  });
   EVENTS.forEach((ev, i) => {
     const x = ev.x, group = document.createElementNS(NS, 'g');
     group.dataset.event = i; group.setAttribute('transform', 'translate(' + x + ',0)');
@@ -112,8 +149,13 @@ function drawScore() {
       const y = 167 - NOTES.findIndex(v => v.pitch === ev.pitch) * 9.5;
       const ledger = ev.pitch === 'C4' ? '<line x1="-17" y1="' + y + '" x2="17" y2="' + y + '" stroke="#30363b" stroke-width="1.8"/>' : '';
       const hollow = ev.type === 'whole' || ev.type === 'half';
-      const stem = ev.type === 'whole' ? '' : '<line x1="10" y1="' + (y - 1) + '" x2="10" y2="' + (y - 53) + '" stroke="' + n.color + '" stroke-width="3"/>';
-      const flag = ev.type === 'eighth' ? '<path d="M10 ' + (y - 53) + ' q20 10 10 27 q1 -13 -10 -15" fill="' + n.color + '"/>' : '';
+      const beam = beamed.get(i);
+      const direction = beam ? beam.direction : (y <= 110 ? 'down' : 'up');
+      const stemX = direction === 'up' ? 10 : -10;
+      const stemEnd = beam ? beam.endY : y + (direction === 'up' ? -53 : 53);
+      const stemStart = y + (direction === 'up' ? -1 : 1);
+      const stem = ev.type === 'whole' ? '' : '<line class="note-stem" x1="' + stemX + '" y1="' + stemStart + '" x2="' + stemX + '" y2="' + stemEnd + '" stroke="' + n.color + '" stroke-width="3"/>';
+      const flag = ev.type === 'eighth' && !beam ? '<path class="note-flag" d="M' + stemX + ' ' + stemEnd + (direction === 'up' ? ' q20 10 10 27 q1 -13 -10 -15' : ' q20 -10 10 -27 q1 13 -10 15') + '" fill="' + n.color + '"/>' : '';
       const dot = ev.dot ? '<circle cx="20" cy="' + (y - 3) + '" r="3" fill="' + n.color + '"/>' : '';
       group.innerHTML = ledger + '<ellipse cx="0" cy="' + y + '" rx="11" ry="7" transform="rotate(-18 0 ' + y + ')" fill="' + (hollow ? 'none' : n.color) + '" stroke="' + n.color + '" stroke-width="3"/>' + stem + flag + dot + '<text x="-15" y="220" font-size="15" font-weight="700" fill="' + n.color + '">' + n.name + '</text>';
     }
