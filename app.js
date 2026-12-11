@@ -78,7 +78,7 @@ function drawScore() {
   const last = EVENTS[EVENTS.length - 1];
   scoreWidth = last.x + Math.max(75, (SCORE_DURATION - last.time) * SCALE) + 400;
   svg.setAttribute('viewBox', '0 0 ' + scoreWidth + ' 245');
-  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
   svg.style.width = scoreWidth + 'px'; svg.innerHTML = '';
   for (let l = 0; l < 5; l++) {
     const line = document.createElementNS(NS, 'line');
@@ -194,8 +194,11 @@ function moveScore(time) {
     const span = next.time - previous.time;
     position = span > 0 ? previous.x + (next.x - previous.x) * (t - previous.time) / span : previous.x;
   }
-  const offset = line.offsetLeft - position;
-  document.querySelector('#score').style.transform = 'translateX(' + offset + 'px)';
+  const svg = document.querySelector('#score');
+  const scale = shell.querySelector('.score-viewport').clientHeight / 245;
+  svg.style.width = scoreWidth * scale + 'px';
+  const offset = line.offsetLeft - position * scale;
+  svg.style.transform = 'translateX(' + offset + 'px)';
 }
 function formatTime(seconds) {
   const s = Math.max(0, Math.floor(seconds || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');

@@ -196,3 +196,13 @@
   .melody .compact .bell{height:clamp(55px,17vh,76px)}
 }
 @media (orientation:portrait){.melody-head{padding-right:0}.melody-head>div:not(.mode-switch){max-width:calc(100% - 110px)}}
+
+/* Пропорции партитуры и расположение свободной игры */
+.author-initials{letter-spacing:.02em;white-space:nowrap}
+.instrument-screen .bell-wrap small{display:none}
+.instrument-screen .bells{margin:clamp(35px,7vh,68px) auto 0}
+@media (orientation:landscape) and (max-height:650px){
+  .melody .score-shell{height:clamp(120px,37vh,170px)}
+  .melody .compact .bell{width:min(100%,clamp(72px,30vh,135px));height:clamp(70px,23vh,135px)}
+}
+@media (orientation:portrait){.melody .now-line{left:30%}}
