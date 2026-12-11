@@ -116,7 +116,8 @@
                        "duration":  0.42857142857142855,
                        "type":  "eighth",
                        "dot":  false,
-                       "beam":  "begin"
+                       "beam":  "begin",
+                       "stem":  "down"
                    },
                    {
                        "pitch":  "A4",
@@ -125,7 +126,8 @@
                        "duration":  0.42857142857142855,
                        "type":  "eighth",
                        "dot":  false,
-                       "beam":  "end"
+                       "beam":  "end",
+                       "stem":  "down"
                    },
                    {
                        "pitch":  "G4",
@@ -212,7 +214,8 @@
                        "duration":  0.42857142857142855,
                        "type":  "eighth",
                        "dot":  false,
-                       "beam":  "begin"
+                       "beam":  "begin",
+                       "stem":  "down"
                    },
                    {
                        "pitch":  "A4",
@@ -221,7 +224,8 @@
                        "duration":  0.42857142857142855,
                        "type":  "eighth",
                        "dot":  false,
-                       "beam":  "end"
+                       "beam":  "end",
+                       "stem":  "down"
                    },
                    {
                        "pitch":  "G4",

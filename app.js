@@ -115,7 +115,7 @@ function drawScore() {
     }
     if (members.length < 2 || EVENTS[members[members.length - 1]].beam !== 'end') return;
     const first = EVENTS[members[0]], last = EVENTS[members[members.length - 1]];
-    const direction = members.reduce((sum, i) => sum + pitchY(EVENTS[i].pitch), 0) / members.length < 110 ? 'down' : 'up';
+    const direction = first.stem || (members.reduce((sum, i) => sum + pitchY(EVENTS[i].pitch), 0) / members.length < 110 ? 'down' : 'up');
     const stemX = direction === 'up' ? 10 : -10;
     const firstY = pitchY(first.pitch), lastY = pitchY(last.pitch);
     const slope = Math.max(-12, Math.min(12, lastY - firstY));
