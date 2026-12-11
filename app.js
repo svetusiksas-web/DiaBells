@@ -13,7 +13,7 @@ const NOTES = [
 const SONGS = {
   'jingle-bells': {title:'Jingle Bells', path:'melodies/jingle-bells-arrangement/'},
   'home-alone': {title:'Один дома', path:'melodies/home-alone/'},
-  'little-christmas-tree': {title:'Маленькой ёлочке', path:'melodies/little-christmas-tree/'}
+  'little-christmas-tree': {title:'Маленькой ёлочке', path:'melodies/little-christmas-tree/', scoreVersion:2}
 };
 let DATA_PATH = SONGS['jingle-bells'].path, loadVersion = 0;
 let EVENTS = [], SCORE_DURATION = 36, TOTAL = 36, SCORE_METER = {beats:4, beatType:4};
@@ -277,7 +277,7 @@ async function loadMelody(id) {
   track.src = DATA_PATH + (mode === 'listen' ? 'full.mp3' : 'minus.mp3');
   track.load(); updateTime(0);
   try {
-    const response = await fetch(song.path + 'score.json');
+    const response = await fetch(song.path + 'score.json' + (song.scoreVersion ? '?v=' + song.scoreVersion : ''));
     if (!response.ok) throw new Error('Score unavailable');
     const score = await response.json();
     if (version !== loadVersion) return;
