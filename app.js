@@ -12,10 +12,11 @@ const NOTES = [
 
 const SONGS = {
   'jingle-bells': {title:'Jingle Bells', path:'melodies/jingle-bells-arrangement/'},
-  'home-alone': {title:'Один дома', path:'melodies/home-alone/'}
+  'home-alone': {title:'Один дома', path:'melodies/home-alone/'},
+  'little-christmas-tree': {title:'Маленькой ёлочке', path:'melodies/little-christmas-tree/'}
 };
 let DATA_PATH = SONGS['jingle-bells'].path, loadVersion = 0;
-let EVENTS = [], SCORE_DURATION = 36, TOTAL = 36;
+let EVENTS = [], SCORE_DURATION = 36, TOTAL = 36, SCORE_METER = {beats:4, beatType:4};
 const track = new Audio(DATA_PATH + 'full.mp3');
 track.preload = 'metadata';
 let audioCtx, master, playing = false, pausedAt = 0, raf = 0, mode = 'listen', ready = false;
@@ -90,9 +91,9 @@ function drawScore() {
   clef.textContent = '𝄞'; clef.setAttribute('x', 30); clef.setAttribute('y', 151);
   clef.setAttribute('font-size', '88'); clef.setAttribute('font-family', 'serif'); svg.appendChild(clef);
   const meter = document.createElementNS(NS, 'text');
-  meter.textContent = '4'; meter.setAttribute('x', 105); meter.setAttribute('y', 108);
+  meter.textContent = SCORE_METER.beats; meter.setAttribute('x', 105); meter.setAttribute('y', 108);
   meter.setAttribute('font-size', '34'); meter.setAttribute('font-weight', 'bold'); svg.appendChild(meter);
-  const meter2 = meter.cloneNode(true); meter2.setAttribute('y', 145); svg.appendChild(meter2);
+  const meter2 = meter.cloneNode(true); meter2.textContent = SCORE_METER.beatType; meter2.setAttribute('y', 145); svg.appendChild(meter2);
   EVENTS.forEach((event, i) => {
     if (i === 0 || event.measure === EVENTS[i - 1].measure) return;
     const bar = document.createElementNS(NS, 'line');
@@ -280,7 +281,7 @@ async function loadMelody(id) {
     if (!response.ok) throw new Error('Score unavailable');
     const score = await response.json();
     if (version !== loadVersion) return;
-    EVENTS = score.events; SCORE_DURATION = score.duration; TOTAL = score.duration; ready = true;
+    EVENTS = score.events; SCORE_DURATION = score.duration; SCORE_METER = score.meter || {beats:4, beatType:4}; TOTAL = score.duration; ready = true;
     if (Number.isFinite(track.duration)) TOTAL = track.duration;
     drawScore(); moveScore(0); updateTime(0);
     document.querySelector('#togglePlayback').disabled = false;
