@@ -287,3 +287,39 @@ async function loadMelody(id) {
   }
 }
 loadMelody('jingle-bells');
+const fullscreenButton = document.querySelector('#fullscreenToggle');
+const fullscreenStatus = document.querySelector('#fullscreenStatus');
+let fullscreenStatusTimer;
+function fullscreenActive() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function updateFullscreenButton() {
+  const active = fullscreenActive();
+  const label = active ? 'Выйти из полноэкранного режима' : 'Открыть на весь экран';
+  fullscreenButton.setAttribute('aria-label', label);
+  fullscreenButton.setAttribute('title', label);
+  fullscreenButton.setAttribute('aria-pressed', String(active));
+  fullscreenButton.classList.toggle('is-fullscreen', active);
+  moveScore(playing ? track.currentTime : pausedAt);
+}
+fullscreenButton.addEventListener('click', async () => {
+  try {
+    if (fullscreenActive()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (!exit) throw new Error('Fullscreen unavailable');
+      await exit.call(document);
+    } else {
+      const root = document.documentElement;
+      const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!enter) throw new Error('Fullscreen unavailable');
+      await enter.call(root);
+    }
+    fullscreenStatus.textContent = '';
+  } catch (error) {
+    fullscreenStatus.textContent = 'Полноэкранный режим недоступен в этом браузере.';
+    clearTimeout(fullscreenStatusTimer);
+    fullscreenStatusTimer = setTimeout(() => { fullscreenStatus.textContent = ''; }, 5000);
+  }
+});
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+document.addEventListener('webkitfullscreenchange', updateFullscreenButton);

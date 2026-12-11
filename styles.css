@@ -168,3 +168,31 @@
 /* Общие подписи и список мелодий. */
 .bell-wrap::after{display:none}
 .song-list{width:min(760px,100%);margin:30px auto auto;display:grid;gap:18px}.song-list .song-card{width:100%;margin:0}
+
+/* Значки карточек и полноэкранный режим */
+.mini-bell::before,.mini-bell::after{content:none}
+.mini-bell svg{display:block;width:82%;height:82%;overflow:visible}
+.notes-icon svg{display:block;width:55%;height:55%}
+.fullscreen-toggle{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;display:grid;place-items:center;padding:9px;border:1px solid #e6ddd1;border-radius:13px;background:#fff;box-shadow:0 5px 16px rgba(71,57,42,.12);cursor:pointer}
+.fullscreen-toggle svg{width:100%;height:100%;fill:none;stroke:#34424d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fullscreen-toggle .fullscreen-exit,.fullscreen-toggle.is-fullscreen .fullscreen-enter{display:none}
+.fullscreen-toggle.is-fullscreen .fullscreen-exit{display:block}
+.fullscreen-toggle:focus-visible{outline:3px solid #37879b;outline-offset:3px}
+.fullscreen-status:not(:empty){position:fixed;z-index:31;right:12px;top:62px;max-width:min(310px,calc(100vw - 24px));padding:10px 14px;border-radius:12px;background:#26313c;color:#fff;box-shadow:0 5px 16px rgba(0,0,0,.18);font-size:.9rem}
+.topbar{padding-right:52px}
+.instrument-screen .bells{margin:clamp(20px,5vh,48px) auto 0}
+.melody .compact{margin:14px auto 0}
+@media (orientation:portrait){
+  .home-sky{padding-top:max(60px,env(safe-area-inset-top))}
+  .melody .compact{margin:10px auto 0}
+}
+@media (orientation:landscape) and (max-height:650px){
+  .fullscreen-toggle{top:7px;right:8px;width:36px;height:36px;padding:8px}
+  .topbar{padding-right:42px}
+  .brand-mark .eyebrow{display:block;font-size:.6rem;letter-spacing:.1em;margin:0 0 2px}
+  .home-sky{padding-top:8px}
+  .melody .score-shell{height:clamp(105px,34vh,130px)}
+  .melody .compact{margin:8px auto 0}
+  .melody .compact .bell{height:clamp(55px,17vh,76px)}
+}
+@media (orientation:portrait){.melody-head{padding-right:0}.melody-head>div:not(.mode-switch){max-width:calc(100% - 110px)}}
