@@ -124,6 +124,9 @@ function drawScore() {
     const gradient = document.createElementNS(NS, 'linearGradient');
     const gradientId = 'beam-gradient-' + index;
     gradient.id = gradientId;
+    gradient.setAttribute('gradientUnits', 'userSpaceOnUse');
+    gradient.setAttribute('x1', startX); gradient.setAttribute('x2', endX);
+    gradient.setAttribute('y1', startY); gradient.setAttribute('y2', endY);
     members.forEach((i, position) => {
       const stop = document.createElementNS(NS, 'stop');
       stop.setAttribute('offset', (EVENTS[i].x - first.x) / (last.x - first.x) * 100 + '%');
@@ -142,7 +145,13 @@ function drawScore() {
     const x = ev.x, group = document.createElementNS(NS, 'g');
     group.dataset.event = i; group.setAttribute('transform', 'translate(' + x + ',0)');
     if (!ev.pitch) {
-      group.innerHTML = '<rect x="-9" y="108" width="18" height="7" fill="#40464c"/>';
+      if (ev.type === 'quarter') {
+        group.innerHTML = '<path class="rest-quarter" d="M-3 84 L6 95 L1 100 L8 109 L1 117 C-3 120 -4 124 -2 127 C-6 125 -8 121 -6 117 L-2 110 L-8 103 L-3 97 L-9 90 Z" fill="#40464c"/>';
+      } else if (ev.type === 'half') {
+        group.innerHTML = '<rect class="rest-half" x="-9" y="103" width="18" height="7" fill="#40464c"/>';
+      } else {
+        group.innerHTML = '<rect class="rest-whole" x="-9" y="91" width="18" height="7" fill="#40464c"/>';
+      }
     } else {
       const n = NOTES.find(v => v.pitch === ev.pitch);
       if (!n) return;
